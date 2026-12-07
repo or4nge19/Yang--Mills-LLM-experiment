@@ -1,7 +1,7 @@
 \documentclass[11pt,letterpaper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[margin=0.95in]{geometry}
+\usepackage[margin=0.93in]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
@@ -14,15 +14,25 @@
 \newcommand{\E}{\mathbb E}
 \newcommand{\SU}{\mathrm{SU}}
 \newcommand{\J}{\mathcal J}
+\newcommand{\pinned}[2]{\href{https://github.com/ethanwsussman/Yang--Mills-LLM-experiment/blob/3932084a9b82fc79466b4a2faad9ec032b637445/YM4\%20Lean/#1}{#2}}
 \begin{document}
 \begin{center}
 {\LARGE A subsequential $\SU(2)$ Wilson continuum limit}\\[4pt]
 {\large The Osterwalder--Schrader axioms for the limiting components}
 \end{center}
 
-\textbf{The observable.}
+\begin{abstract}
+A two-point measurement fixes the bare coupling of four-dimensional Wilson
+lattice gauge theory. For the centered plaquette energy, a common sequence
+of lattice spacings gives correlations of all orders on disjoint supports, a
+nonzero fourth cumulant and spatially clustering components. A separate
+theorem constructs a limit whose components admit scalar Wightman fields.
+\end{abstract}
+
+\section*{1. The lattice observable and its calibration}
 On a periodic four-dimensional lattice of mesh $a=L^{-K}$ and physical side
-$\ell=2L^m$, give the $\SU(2)$ bond variables $U_b$ the Wilson probability law
+$\ell=2L^m$ there are $\ell/a=2L^{m+K}$ sites in each direction. Give the
+$\SU(2)$ bond variables $U_b$ the Wilson probability law
 \[
   d\mu_{K,\ell,g}=Z^{-1}\exp\!\left(-g^{-2}\sum_p s_p\right)\prod_b dU_b,
   \qquad s_p=1-\tfrac12\operatorname{Re}\operatorname{tr}U_p .
@@ -51,40 +61,97 @@ of side $\ell_0$, set
  \frac{\chi(x)\chi_0(y)}{|x-y|^8}\,dy\,dx .
 \]
 
-\textbf{Theorem.}
+The reference coefficient is $3\dim\mathfrak{su}(2)=9$. In the convention
+$\langle X,Y\rangle=-\tfrac12\operatorname{Re}\operatorname{tr}(XY)$, the
+adjoint Casimir is $C_A=8$. Our inverse coupling is $\beta=g^{-2}$.
+In the convention $\beta=4/g_{\rm std}^2$, one has $g_{\rm std}^2=4g^2$,
+so the asymptotic coefficient below becomes $12\pi^2/11$.
+
+\textbf{Theorem (calibration and asymptotic freedom).}
 For every sufficiently large odd integer $L$, there exist integers $M\ge1$,
 $K_*\ge1$ and a number $\delta>0$ with the following properties.
 Take $\ell_0=2L^M\ge8$. For every $K\ge K_*$ and every $0<g_0<\delta$,
-the equation $F_K(g)=r(g_0)$ has a least positive solution $g_K$.
+the reference-torus equation $F_K(g)=r(g_0)$ has a least positive solution $g_K$.
 
-Fix such a $g_0$. There are strictly increasing cutoffs $K_j$, observation
-sides $\ell_j=2L^{m_j}\to\infty$, and, for each $j$, sides
-$\ell_{j,t}=2L^{v(j,t)}\to\infty$ as $t\to\infty$. At each $K_j$ the
-coupling $g_{K_j}$ is the least positive solution above. Asymptotic freedom takes the form
+For each such $g_0$ there is a strictly increasing sequence of positive
+cutoffs $K_j$ at which the least positive solution exists. Along this sequence,
 \[
- a_j=L^{-K_j}\longrightarrow0,\qquad
- g_{K_j}^{\,2}\log(1/a_j)\longrightarrow\frac{3\pi^2}{11}.
+  a_j=L^{-K_j}\longrightarrow0,\qquad
+  g_{K_j}^{\,2}\log(1/a_j)\longrightarrow
+     \frac{24\pi^2}{11 C_A}=\frac{3\pi^2}{11}.
 \]
-There exists a family of Schwinger distributions $S_n$ on four-space
-such that for every $n\ge0$ and all real $f_1,\ldots,f_n\in C_c^\infty(\R^4)$
-with pairwise disjoint supports,
-\[
- \lim_{j\to\infty}\lim_{t\to\infty} M_n(K_j,\ell_{j,t},g_{K_j};\mathbf f)
- =\lim_{j\to\infty}M_n(K_j,\ell_j,g_{K_j};\mathbf f)
- =S_n(f_1\otimes\cdots\otimes f_n).
-\]
-Each inner limit exists. The same sequences work at every order for every
-separated test tuple. Some smooth separated pair has strictly positive
-limiting covariance, and some smooth separated quadruple has strictly
-positive limiting fourth cumulant.
+\newpage
+\section*{2. Continuum correlations of the centered energy}
 
-The limiting moments are averages of components that satisfy the full
-Osterwalder--Schrader axioms, including spatial clustering. Almost every
-component has a nonzero connected four-point function on some separated
-smooth quadruple. The test space, averaging formula and axioms are given below.
+\textbf{Theorem (continued).}
+Fix $L$ and $g_0$ as above. With the same $K_j$ there are observation sides
+$\ell_j=2L^{m_j}\to\infty$, and for each $j$ sides
+$\ell_{j,t}=2L^{v(j,t)}\to\infty$ as $t\to\infty$. There is a family
+of Schwinger distributions $S_n$ such that for every $n\ge0$ and all
+real $f_1,\ldots,f_n\in C_c^\infty(\R^4)$ with pairwise disjoint supports,
+\begin{align*}
+ \lim_{j\to\infty}\lim_{t\to\infty}
+    M_n(K_j,\ell_{j,t},g_{K_j};\mathbf f)
+ &= S_n(f_1\otimes\cdots\otimes f_n),\\
+ \lim_{j\to\infty}M_n(K_j,\ell_j,g_{K_j};\mathbf f)
+ &= S_n(f_1\otimes\cdots\otimes f_n).
+\end{align*}
+Both volume selections work simultaneously for every order and every separated
+tuple. The two-point calibration uses the fixed side $\ell_0$ throughout.
+The construction identifies each fixed-mesh inner limit as a centered
+moment of an infinite-lattice law on bonds of $a_j\mathbb Z^4$. That law is a
+subsequential weak limit of lifted periodic Wilson laws.
+
+\textbf{The connected four-point function.}
+For a subset $I$ of the test indices write $s_I$ for the limiting moment
+on those tests, in increasing order. These moments are real, and the
+one-point moments vanish by centering. Some separated smooth pair has
+$s_{12}>0$. There is also a separated smooth quadruple for which
+\[
+  s_{1234}-s_{12}s_{34}-s_{13}s_{24}-s_{14}s_{23}>0.
+\]
+Thus the limiting moments $S$ violate Gaussian pairing on disjoint supports.
+The construction also gives
+convergence of connected correlations of every order $n\ge2$ on separated
+real $C_c^1$ tests.
+
+\textbf{The component fields.}
+There is a probability space $(\Xi,\rho)$ and a family of Schwinger
+distributions $T^\xi$ such that for every smooth separated tuple the
+evaluation is integrable and
+\[
+ S_n(f_1\otimes\cdots\otimes f_n)
+ =\int_\Xi T^\xi_n(f_1\otimes\cdots\otimes f_n)\,d\rho(\xi).
+\]
+The construction gives a compact metrizable component space. Its law has
+full support, and evaluations on separated tuples distinguish the components.
+Write $t_I^\xi$ for the real part of a component moment on the tests in $I$.
+For $\rho$-almost every $\xi$ there is a separated smooth quadruple such that
+\[
+ \sum_{\pi\in\mathcal P(\{1,2,3,4\})}
+   (-1)^{|\pi|-1}(|\pi|-1)!\prod_{B\in\pi}t_B^\xi \ne 0 ,
+\]
+where $\mathcal P$ denotes the set of partitions. This is a separate
+assertion about the cumulant computed within each component. The
+quadruple can depend on $\xi$. This component assertion rules out a Gaussian
+law for almost every component.
+
+\textbf{Matrix and quaternion coordinates.}
+The isomorphism from unit quaternions to $\SU(2)$ identifies the real part
+of a quaternion with the normalized real matrix trace. More generally, if
+$e:G\to H$ is a continuous group isomorphism with continuous inverse that
+preserves the specified normalized real traces, then at every finite volume
+and inverse coupling $\beta$,
+\[
+  (U\mapsto e\circ U)_*\mu^G_{N,\beta}=\mu^H_{N,\beta},
+  \qquad N=\ell/a .
+\]
+Here $e$ acts on each bond. Hence all centered moments agree at the same
+parameters. Equal Lie dimensions and adjoint Casimirs also identify the
+reference levels and the asymptotic coefficient.
 
 \newpage
-\section*{Euclidean axioms and component decomposition}
+\section*{3. Euclidean axioms and scalar reconstruction}
 
 Write $X_n=(\R^4)^n$ and $\Delta_n=\{x\in X_n:x_i=x_j\text{ for some }i\ne j\}$.
 For $n\ge1$ the test space is
@@ -93,15 +160,9 @@ For $n\ge1$ the test space is
  =\{\varphi\in\mathcal S(X_n;\C):
           \partial^\alpha\varphi|_{\Delta_n}=0\ \text{for every multi-index }\alpha\}.
 \]
-In degree zero take $\mathcal S_0^{\flat}=\C$. There are a probability space
-$(\Xi,\rho)$ and component Schwinger distributions $T^\xi$ such that, for
-every smooth separated tuple as on page~1, the integrand below is integrable and
-\[
- S_n(f_1\otimes\cdots\otimes f_n)
-       =\int_\Xi T^\xi_n(f_1\otimes\cdots\otimes f_n)\,d\rho(\xi).
-\]
-The following conditions hold for $S$ and for each $T^\xi$. Write $A$ for
-either family.
+In degree zero take $\mathcal S_0^{\flat}=\C$. Products of the smooth
+separated tests in \S2 belong to $\mathcal S_n^{\flat}$. The following
+conditions hold for $A=S$ and for each $A=T^\xi$.
 \begin{enumerate}
 \item \textbf{Normalization, linearity and growth.}
 $A_0(c)=c$. Each $A_n$ is complex linear and continuous on $\mathcal S_n^{\flat}$.
@@ -135,16 +196,36 @@ axiom. For $F,H$ as above and each nonzero spatial vector $v$,
    =\left(\sum_p T^\xi_p(\J F_p)\right)\left(\sum_q T^\xi_q(H_q)\right),
 \]
 where $\tau_w$ translates each test by $x_i\mapsto x_i-w$.
-The separated smooth quadruple witnessing a nonzero fourth cumulant may
-depend on $\xi$.
 
-\textbf{The construction.} At each $a_j$ the inner limit on page~1 is a moment
-of a probability law on fields on $a_j\mathbb Z^4$, obtained as a subsequential
-weak limit of periodic Wilson measures. The construction also gives convergence
-of separated connected correlations on compactly supported real $C^1$ tests,
-and a canonical component decomposition on a compact metrizable space.
+\textbf{Scalar reconstruction.}
+A separate theorem chooses cutoffs, a continuum limit and a compact component
+space as in \S2. For every point of that space it gives a Schwinger
+representative and a Hermitian scalar field on a separable Hilbert space with
+that Schwinger sequence. The field acts on a common
+invariant dense domain and is covariant under the restricted Poincaré
+group. Spacelike separated smearings commute there. The joint
+energy--momentum spectrum lies in the closed forward cone, and the
+translation-invariant subspace is the line spanned by the cyclic vacuum. A positive
+mass gap would require a further spectral bound.
 
-\textbf{Lean statement.} \texttt{YangMills.wilson\_subsequence} proves the
-$\SU(2)$ instance. Its foundational axioms are \texttt{propext},
-\texttt{Classical.choice}, and \texttt{Quot.sound}.
+\small\raggedright
+\textbf{Relation to the manuscript.}
+Theorem~0 of the \href{https://github.com/ethanwsussman/Yang--Mills-LLM-experiment/blob/3932084a9b82fc79466b4a2faad9ec032b637445/YM4/YM4_1400.tex\#L156-L165}{manuscript}
+begins \textquotedblleft{}Assume the uniform renormalization and short-distance estimates
+stated below.\textquotedblright{} The Lean theorem proves the two-point calibrated limit from
+the Wilson law. The manuscript also treats first-passage tuning, short-distance
+correlation bounds, a quantitative cluster rate, uniqueness of the decomposition
+and its zero-energy space under the hypotheses stated there.
+
+\textbf{Formal statements.}
+The \pinned{Challenge.lean}{Euclidean statement} imports Mathlib alone.
+\pinned{Formulation/WilsonSubsequence.lean}{\texttt{YangMills.wilson\_subsequence}} proves it.
+The \pinned{Formulation/FixedObservableContinuum.lean}{fixed-observable construction}
+records the infinite-volume laws and connected limits.
+The \pinned{Reconstruction/FixedObservable.lean}{\texttt{su2\_fixed\_observable\_wightman\_reconstruction}}
+theorem uses the \pinned{Reconstruction/Predicates.lean}{scalar Wightman conditions}.
+The accompanying sources prove the \href{../Formulation/WilsonCumulants.lean}{fourth-moment identity}
+and the \href{../Formulation/WilsonChangeOfCoordinates.lean}{change of coordinates} in \S2.
+The public theorem depends on
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
 \end{document}
