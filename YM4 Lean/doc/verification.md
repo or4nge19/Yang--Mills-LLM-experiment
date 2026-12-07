@@ -1,5 +1,17 @@
 # Verification
 
+## December 7, 2026 sources
+
+The current sources have fingerprint `cf9eed175cb2fdabc7c242132a61ca3b7d1dd7be0a4007baadf0ac01490b968c` (12,591 files, same encoding as the November 20 record). They add `Formulation/WilsonChangeOfCoordinates.lean` and `Formulation/WilsonCumulants.lean` and change the proof of `Formulation/WilsonQuaternionModel.lean`; the statement of `continuum_matrix_iff_quaternion` is unchanged. Every other source of the November 20 fingerprint is unchanged, including `Challenge.lean`, `Formulation/WilsonDefinitions.lean` and `scripts/`.
+
+| Check | Result |
+| --- | --- |
+| Lean 4.33.1 | `Formulation.WilsonChangeOfCoordinates`, `Formulation.WilsonQuaternionModel`, `Formulation.WilsonModelProof`, `Formulation.WilsonVolume`, `Formulation.WilsonSubsequence`, `Formulation.WilsonCumulants` and `Reconstruction.FixedObservable` compiled and replayed against their imports. |
+| Axioms | `law_map`, `centeredMoment_congr`, `continuumLimitFor_congr`, `continuum_matrix_iff_quaternion`, `connected_eq_sum_finpartition`, `connected_four_of_centered`, `schwinger_four_sub_pairings`, `wilson_subsequence` and `su2_fixed_observable_wightman_reconstruction` each depend on exactly `Classical.choice`, `Quot.sound`, `propext`. |
+| Native adapter using upstream Comparator APIs | On a fresh solution export from these sources: matched 6,088 scoped declarations, including 2,628 theorem types; checked 2,627 challenge helper proofs for their axiom dependencies; no definition holes. A second run on the same export produced an identical transcript. |
+
+The whole-package scan, Con Leche and Nanoda results below were not rerun for these sources; they apply to the November 20 fingerprint.
+
 The public challenge states `YangMills.wilson_subsequence`. Its proof uses the stronger theorem `YangMills.su2_fixed_observable_continuum_limit`. The results below apply to the November 20, 2026 source fingerprint `3dcd01297c42277f2cf597ad84e6b3913c9e65186cc0277e94d73d77abc2a849`. [Challenge](../Challenge.lean) · [Public proof](../Formulation/WilsonSubsequence.lean) · [Detailed verification record](verification.json)
 
 | Check | Result |

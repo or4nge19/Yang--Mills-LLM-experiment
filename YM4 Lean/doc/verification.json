@@ -1190,5 +1190,59 @@
         "evidenceSha256": "bb6d6ae88b200fcfc4adcb6e15a0e1f9f67c7c214a600a6c03422414b063b1b9"
       }
     }
-  ]
+  ],
+  "update20261207": {
+    "date": "2026-12-07",
+    "leanVersion": "4.33.1",
+    "mathlibCommit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "mainLeanSources": {
+      "packageModules": 12591,
+      "sha256": "cf9eed175cb2fdabc7c242132a61ca3b7d1dd7be0a4007baadf0ac01490b968c",
+      "encoding": "as mainLeanSources above"
+    },
+    "addedSources": [
+      "Formulation/WilsonChangeOfCoordinates.lean",
+      "Formulation/WilsonCumulants.lean"
+    ],
+    "changedSources": [
+      "Formulation/WilsonQuaternionModel.lean (proof only)"
+    ],
+    "compiledAndReplayed": [
+      "Formulation.WilsonChangeOfCoordinates",
+      "Formulation.WilsonQuaternionModel",
+      "Formulation.WilsonModelProof",
+      "Formulation.WilsonVolume",
+      "Formulation.WilsonSubsequence",
+      "Formulation.WilsonCumulants",
+      "Reconstruction.FixedObservable"
+    ],
+    "axiomGuards": [
+      "law_map",
+      "centeredMoment_congr",
+      "continuumLimitFor_congr",
+      "continuum_matrix_iff_quaternion",
+      "connected_eq_sum_finpartition",
+      "connected_four_of_centered",
+      "schwinger_four_sub_pairings",
+      "wilson_subsequence",
+      "su2_fixed_observable_wightman_reconstruction"
+    ],
+    "allowedAxioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "nativeComparator": {
+      "comparedSeedCount": 6088,
+      "comparedTheoremTypeCount": 2628,
+      "challengeHelperAxiomCheckCount": 2627,
+      "definitionHoles": [],
+      "identicalSecondRun": true
+    },
+    "notRerun": [
+      "whole-package scan",
+      "Con Leche",
+      "Nanoda"
+    ]
+  }
 }
