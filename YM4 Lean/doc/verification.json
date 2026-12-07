@@ -1237,7 +1237,14 @@
       "comparedTheoremTypeCount": 2628,
       "challengeHelperAxiomCheckCount": 2627,
       "definitionHoles": [],
-      "identicalSecondRun": true
+      "identicalSecondRun": true,
+      "challengeExportSha256": "907b72a1fa932c0c653133a9807bf2b9756e1ff9fbe36ad3112e2bcaf6133348",
+      "solutionExportBytes": 6468883910,
+      "solutionExportSha256": "a7c4772bb281a52ecf5059e9751a6fdaf2d3963a50c8f1addfeb16d49e5214a1",
+      "solutionOleanSha256": "a40aa5000e0437aa9023c4cce3a500037ca1797aff0d110fc8e14b3074593235",
+      "scopeSha256": "cbaa20dfb609daa84df79f6a1ecff714d68c1184755fc419fe43d19cc2558ec8",
+      "comparatorBinarySha256": "e6853ef209c1013b55924989bf965f663d404234f0c81a9b44afd207fc93f866",
+      "transcriptSha256": "28fb5ce7b4c40c0d64fb31c2347e6e21ec45784bdad0cc37fe130c1b3c2f243a"
     },
     "notRerun": [
       "whole-package scan",

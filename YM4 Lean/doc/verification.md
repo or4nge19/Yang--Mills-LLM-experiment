@@ -2,7 +2,7 @@
 
 ## December 7, 2026 sources
 
-The current sources have fingerprint `cf9eed175cb2fdabc7c242132a61ca3b7d1dd7be0a4007baadf0ac01490b968c` (12,591 files, same encoding as the November 20 record). They add `Formulation/WilsonChangeOfCoordinates.lean` and `Formulation/WilsonCumulants.lean` and change the proof of `Formulation/WilsonQuaternionModel.lean`; the statement of `continuum_matrix_iff_quaternion` is unchanged. Every other source of the November 20 fingerprint is unchanged, including `Challenge.lean`, `Formulation/WilsonDefinitions.lean` and `scripts/`.
+The current sources have fingerprint `cf9eed175cb2fdabc7c242132a61ca3b7d1dd7be0a4007baadf0ac01490b968c` (12,591 files, same encoding as the November 20 record). They add `Formulation/WilsonChangeOfCoordinates.lean` and `Formulation/WilsonCumulants.lean` and change the proof of `Formulation/WilsonQuaternionModel.lean`; the statement of `continuum_matrix_iff_quaternion` is unchanged. Every other Lean source in the November 20 fingerprint is unchanged, including `Challenge.lean` and `Formulation/WilsonDefinitions.lean`. The verifier scripts also match the reference revision.
 
 | Check | Result |
 | --- | --- |
