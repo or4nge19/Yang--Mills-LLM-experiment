@@ -354,6 +354,468 @@
   "history": [
     {
       "date": "2026-12-08",
+      "subject": "Reference covariance and Wilson integration",
+      "previousRevision": "3d3bccd2e1cfcb2c30d0d76e5adc84d31197e3b4",
+      "leanVersion": "4.33.1",
+      "mathlibCommit": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "mainLeanSources": {
+        "packageModules": 12593,
+        "sha256": "e9865263184328902a721478d10789cb060da6f5a0b232eb175202d0f8ecb22b"
+      },
+      "proofBuild": [
+        {
+          "module": "Formulation.WilsonGibbsIntegrals",
+          "sourceSha256": "c563428d95eff9440a02dee0b6d220f84680990d2f437cb081327931502554e0",
+          "affectedDirectImports": {},
+          "oleanSha256": "188e231bcb506ea74ffd262cbccb87bb19bf7cf2695bf9f114df1f94370938aa",
+          "build": 0,
+          "replay": 0
+        },
+        {
+          "module": "YangMills.Construction.Cumulants.Covariance",
+          "sourceSha256": "961bde8a0fe0a7d66f87f8c00c5000ce9fb8e2b3fac06ecbe1ff2cb828b6c43a",
+          "affectedDirectImports": {},
+          "oleanSha256": "cedb15f5a9addb0893f3d4cc5e42e00b1b0a751163878192351752831b4efaf8",
+          "build": 0,
+          "replay": 0
+        },
+        {
+          "module": "Formulation.ReferenceCorrelations",
+          "sourceSha256": "3ae463da66385a6c380a2234047316c35b5403d8cb6e093ff80744730f25fec0",
+          "affectedDirectImports": {
+            "Formulation.WilsonGibbsIntegrals": "188e231bcb506ea74ffd262cbccb87bb19bf7cf2695bf9f114df1f94370938aa",
+            "YangMills.Construction.Cumulants.Covariance": "cedb15f5a9addb0893f3d4cc5e42e00b1b0a751163878192351752831b4efaf8"
+          },
+          "oleanSha256": "f51f4489327bda272387243c2519fd8f61a35527aa03253c3bef7312ec0da2db",
+          "build": 0,
+          "replay": 0
+        },
+        {
+          "module": "Formulation.ReferenceCoupling",
+          "sourceSha256": "d7706b4b9bfcbf5f68fb4b9508b86c907ee7cd63700d4d78c30ce99e7fe92b67",
+          "affectedDirectImports": {
+            "Formulation.ReferenceCorrelations": "f51f4489327bda272387243c2519fd8f61a35527aa03253c3bef7312ec0da2db"
+          },
+          "oleanSha256": "28ddf934188df422c45dcc5fe2691a24b05e995c7da7e442d1d83a10a258cf6f",
+          "build": 0,
+          "replay": 0
+        },
+        {
+          "module": "YangMills.ContinuumLimit.ReferencePairRescaling",
+          "sourceSha256": "4eabee0477f58baf7cfa7b851d84549199434d511b87ead29445ec3ab4454304",
+          "affectedDirectImports": {
+            "Formulation.ReferenceCoupling": "28ddf934188df422c45dcc5fe2691a24b05e995c7da7e442d1d83a10a258cf6f"
+          },
+          "oleanSha256": "f8a7ae4cc4d6cc789ace769d552c8baf28da4e0c0c86c433667322c8af2187c5",
+          "build": 0,
+          "replay": 0
+        },
+        {
+          "module": "YangMills.ContinuumLimit.ReferenceOnSmallTori",
+          "sourceSha256": "1d2c611bfad9ec785462dc7c994affd9b482de4f9991e76bcc359a1a1e7ec3de",
+          "affectedDirectImports": {
+            "Formulation.ReferenceCoupling": "28ddf934188df422c45dcc5fe2691a24b05e995c7da7e442d1d83a10a258cf6f"
+          },
+          "oleanSha256": "399b57bb420c484e95f9666d67f2d3a6e679167642fbdba5cfa8d820775ef9dc",
+          "build": 0,
+          "replay": 0
+        },
+        {
+          "module": "YangMills.ContinuumLimit.StoppingScalesAtReferenceLevel",
+          "sourceSha256": "4981b5a38c205bddd0f470392bf632c9762067c75ff1d2dc09fd369ad72cf469",
+          "affectedDirectImports": {
+            "YangMills.ContinuumLimit.ReferenceOnSmallTori": "399b57bb420c484e95f9666d67f2d3a6e679167642fbdba5cfa8d820775ef9dc"
+          },
+          "oleanSha256": "a83f4afc4bd1329201843780e5e66d6d399dd2695a4186cd3b2e561fcb09e109",
+          "build": 0,
+          "replay": 0
+        },
+        {
+          "module": "YangMills.ContinuumLimit.ReferenceTrial",
+          "sourceSha256": "ae1e28d0f86dd116c640dd207487df271021f036ffc137f99b266e56796fbf70",
+          "affectedDirectImports": {
+            "Formulation.ReferenceCoupling": "28ddf934188df422c45dcc5fe2691a24b05e995c7da7e442d1d83a10a258cf6f"
+          },
+          "oleanSha256": "b79b44f35efb59947cee6176f5758fb78a0b2f1cb6112dc334cf5f7b02ad1a68",
+          "build": 0,
+          "replay": 0
+        },
+        {
+          "module": "YangMills.ContinuumLimit.ReferenceRoots",
+          "sourceSha256": "1f19a30dea0197201155bbd5e47e2d85ffa092af8d7ead09428afddaed618f5f",
+          "affectedDirectImports": {
+            "YangMills.ContinuumLimit.ReferenceTrial": "b79b44f35efb59947cee6176f5758fb78a0b2f1cb6112dc334cf5f7b02ad1a68"
+          },
+          "oleanSha256": "42c53bed315b84086a55780061f4c82aa0aeb970248f397864fe7b2c614db03b",
+          "build": 0,
+          "replay": 0
+        },
+        {
+          "module": "YangMills.ContinuumLimit.FixedReferenceLevelBound",
+          "sourceSha256": "d4f6df35f70ce917ebc88064b5ad1b6840e7081721d956a54f30956afe1b8f94",
+          "affectedDirectImports": {
+            "YangMills.ContinuumLimit.ReferencePairRescaling": "f8a7ae4cc4d6cc789ace769d552c8baf28da4e0c0c86c433667322c8af2187c5",
+            "YangMills.ContinuumLimit.StoppingScalesAtReferenceLevel": "a83f4afc4bd1329201843780e5e66d6d399dd2695a4186cd3b2e561fcb09e109",
+            "YangMills.ContinuumLimit.ReferenceRoots": "42c53bed315b84086a55780061f4c82aa0aeb970248f397864fe7b2c614db03b"
+          },
+          "oleanSha256": "7c7ddc677674511b987f98438986eaa08407ed94e341b302ccf3edc644c94473",
+          "build": 0,
+          "replay": 0
+        },
+        {
+          "module": "YangMills.ContinuumLimit.CovarianceAtTheStoppingLevel",
+          "sourceSha256": "3d0cd49351cbee6783941a7b03fc963e77e2f9d8407aabf6965fca22900b4114",
+          "affectedDirectImports": {
+            "YangMills.ContinuumLimit.ReferencePairRescaling": "f8a7ae4cc4d6cc789ace769d552c8baf28da4e0c0c86c433667322c8af2187c5"
+          },
+          "oleanSha256": "6796e7f6df5e618deea8c94f71eb91cf432d634a2de296295c804a0c71376437",
+          "build": 0,
+          "replay": 0
+        },
+        {
+          "module": "Formulation.FixedObservableContinuum",
+          "sourceSha256": "2fe802606806df2c00249fc7384d8fb19619271b790dd0f96526459aa3698a49",
+          "affectedDirectImports": {
+            "YangMills.ContinuumLimit.FixedReferenceLevelBound": "7c7ddc677674511b987f98438986eaa08407ed94e341b302ccf3edc644c94473",
+            "YangMills.ContinuumLimit.CovarianceAtTheStoppingLevel": "6796e7f6df5e618deea8c94f71eb91cf432d634a2de296295c804a0c71376437"
+          },
+          "oleanSha256": "62013069247329bc68ed82d11d8dee41cbd39595282cdf35d8edb9a40c1e5f0d",
+          "build": 0,
+          "replay": 0
+        },
+        {
+          "module": "Formulation.WilsonModelProof",
+          "sourceSha256": "f82b0b2a871f782785933b5b32191ee6025f9d96ae0edd8a1e71b6f36ee3b91b",
+          "affectedDirectImports": {
+            "Formulation.ReferenceCoupling": "28ddf934188df422c45dcc5fe2691a24b05e995c7da7e442d1d83a10a258cf6f"
+          },
+          "oleanSha256": "9be2bb4e85fd24d0278e7a62aa177f7bd1a3ef420091d004f2003620c1b5c65e",
+          "build": 0,
+          "replay": 0
+        },
+        {
+          "module": "Formulation.WilsonVolume",
+          "sourceSha256": "029ee935c7bc81cb75cf66dfe44e3e6283ff9b804c2f7bf38b778817fa2c0b40",
+          "affectedDirectImports": {
+            "Formulation.WilsonModelProof": "9be2bb4e85fd24d0278e7a62aa177f7bd1a3ef420091d004f2003620c1b5c65e"
+          },
+          "oleanSha256": "e06eba0dc9ff59274614780175e01c9bf33bd50d6a028c997c123afbc038dacd",
+          "build": 0,
+          "replay": 0
+        },
+        {
+          "module": "Formulation.WilsonSubsequence",
+          "sourceSha256": "caea7a2bfc259a748e19eb78c33d49dad9b6c3e6e55e02493e85ce9dfaa58435",
+          "affectedDirectImports": {
+            "Formulation.FixedObservableContinuum": "62013069247329bc68ed82d11d8dee41cbd39595282cdf35d8edb9a40c1e5f0d",
+            "Formulation.WilsonVolume": "e06eba0dc9ff59274614780175e01c9bf33bd50d6a028c997c123afbc038dacd"
+          },
+          "oleanSha256": "a40aa5000e0437aa9023c4cce3a500037ca1797aff0d110fc8e14b3074593235",
+          "build": 0,
+          "replay": 0
+        },
+        {
+          "module": "Reconstruction.FixedObservable",
+          "sourceSha256": "f264b0cb513107210b8c1673c41e59582cc1986bcc0ec1036ade10c97a4671d3",
+          "affectedDirectImports": {
+            "Formulation.FixedObservableContinuum": "62013069247329bc68ed82d11d8dee41cbd39595282cdf35d8edb9a40c1e5f0d"
+          },
+          "oleanSha256": "f67c287dc2d0573cb52bd8c46ef3197573b7cd8b77d57b9107b6bf9c3b6ff6f5",
+          "build": 0,
+          "replay": 0
+        },
+        {
+          "module": "Formulation.GrowingVolume",
+          "sourceSha256": "fb77129f5c35482ebd38e23843b88132f27b4702af0566d1b2de35ee6e6585bf",
+          "affectedDirectImports": {
+            "Formulation.ReferenceCoupling": "28ddf934188df422c45dcc5fe2691a24b05e995c7da7e442d1d83a10a258cf6f"
+          },
+          "oleanSha256": "8895c901c26d7e7aa7bc45d764271ebe8ac6fcfa8f8b2e7cb8f8d76f32f84bdd",
+          "build": 0,
+          "replay": 0
+        },
+        {
+          "module": "Formulation.CutoffLimit",
+          "sourceSha256": "96f5850726b71a708499c156a4b309ff8583f033259ac46ac41d0dfbe5fc6b64",
+          "affectedDirectImports": {
+            "Formulation.GrowingVolume": "8895c901c26d7e7aa7bc45d764271ebe8ac6fcfa8f8b2e7cb8f8d76f32f84bdd"
+          },
+          "oleanSha256": "a2e0072d35cf9ad724b4e87daf1f6b7e8f0d239ec2980813f33ed9a1082ac214",
+          "build": 0,
+          "replay": 0
+        }
+      ],
+      "unchangedSourceBuildWarnings": {
+        "YangMills.ContinuumLimit.ReferencePairRescaling": "9c1a51d203f707a384bdec0ec985d82c049c6e4eec8d86648c0ad3e0b16003a3"
+      },
+      "referenceProjectImports": {
+        "before": 7356,
+        "after": 598,
+        "removed": 6764,
+        "added": 6,
+        "standaloneCumulant": 42
+      },
+      "portReplay": {
+        "scope": "Three source-identical modules in the local 4.34.1 development checkout",
+        "checkout": "2f3c22eab2c8c3ccd942e01c17b52b3ff6dcee3a",
+        "mathlibCommit": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+        "leanVersion": "4.34.1",
+        "modules": [
+          {
+            "module": "YangMills.Construction.Cumulants.Covariance",
+            "sourceSha256": "961bde8a0fe0a7d66f87f8c00c5000ce9fb8e2b3fac06ecbe1ff2cb828b6c43a",
+            "oleanSha256": "057b3f2a047a846ccd1bf6fe2a4699a90a3a42a43ed693cd02b548e73aae6802",
+            "build": 0,
+            "replay": 0
+          },
+          {
+            "module": "Formulation.WilsonGibbsIntegrals",
+            "sourceSha256": "c563428d95eff9440a02dee0b6d220f84680990d2f437cb081327931502554e0",
+            "oleanSha256": "846fd90d871c36ddcabc291ce4435da57869847b5a251cc86b7fcf759a4add7e",
+            "build": 0,
+            "replay": 0
+          },
+          {
+            "module": "Formulation.ReferenceCorrelations",
+            "sourceSha256": "3ae463da66385a6c380a2234047316c35b5403d8cb6e093ff80744730f25fec0",
+            "oleanSha256": "473eca350db4bc5a2903c14b45fe7f0cdc6cf5030b411210d7bbf71a427c76fb",
+            "build": 0,
+            "replay": 0
+          }
+        ]
+      },
+      "interfaceComparison": {
+        "method": "Release-time kernel expression dump at Lean 4.33.1",
+        "preservedDeclarationTypes": 23,
+        "preservedBytes": 739901,
+        "preservedSha256": "e921f153e8d14a23e2a50c5bcc705835eb5ec3780f4e47f4c2cef85938e68ed0",
+        "snapshotDeclarations": 29,
+        "snapshotBytes": 1024999,
+        "snapshotSha256": "933ae976b80303303c086726dfff5eb259458ead195f312bda8811ca94a70b67",
+        "snapshotSourceSha256": "2ac892e0a7fd181b1a39fa1c6df4e241fd68a64e0470d47360c187f5d82b2d63",
+        "checksumFileSha256": "561e45e2610d30c5b3f423f78f6730474c3df9a80372725046930e7129fa4144",
+        "definitionallyEqualMomentFormula": true,
+        "reviewedSixTheoremTypes": {
+          "matchedTheoremTypes": 6,
+          "erasedOnly": "macro scopes on bound variable names",
+          "bytes": 282843,
+          "sha256": "22129afc702d62464c9722c6936dd111bd294be0a249ccbd9ad81ae2fab537c4"
+        },
+        "declarations": [
+          "YangMills.Wilson.law_map",
+          "YangMills.Wilson.centeredMoment_congr",
+          "YangMills.Wilson.continuumLimitFor_congr",
+          "YangMills.Wilson.connected_eq_sum_finpartition",
+          "YangMills.Wilson.connected_four_of_centered",
+          "YangMills.Wilson.schwinger_four_sub_pairings",
+          "YangMills.Wilson.su2Model",
+          "YangMills.Wilson.continuum_matrix_iff_quaternion",
+          "YangMills.Wilson.energy_map",
+          "YangMills.connectedSchwinger_two_eq_covariance",
+          "YangMills.ReferenceCalibration.energyCovariance",
+          "YangMills.ReferenceCalibration.covariance_continuous",
+          "YangMills.ReferenceCalibration.covariance_cold",
+          "YangMills.ReferenceCalibration.reference_covariance_eq",
+          "YangMills.ReferenceCalibration.SmallBox.referenceResponse_cold_of_sites",
+          "YangMills.ReferenceCalibration.SmallBox.referenceResponse_cold_of_small_side",
+          "YangMills.ReferenceCalibration.SmallBox.small_side_excluded_at_reference_level",
+          "YangMills.Wilson.bump_eq",
+          "YangMills.Wilson.physicalLevel_eq",
+          "YangMills.Wilson.centeredMoment_eq",
+          "YangMills.Wilson.referenceResponse_eq",
+          "YangMills.Wilson.couplingsAt_eq",
+          "YangMills.Wilson.bareCoupling_eq",
+          "YangMills.Construction.PeriodicLattice.partitionFunction_eq_integral_gaugeFieldHaar",
+          "YangMills.Construction.PeriodicLattice.integral_wilsonGibbsMeasure_eq_smul",
+          "YangMills.Construction.PeriodicLattice.memLp_wilsonGibbsMeasure_of_continuous_comp",
+          "YangMills.ReferenceCalibration.energyCovariance_eq_covariance",
+          "YangMills.Construction.Cumulants.mixedCumulant_two_eq_covariance",
+          "YangMills.ReferenceCalibration.connectedSchwinger_two"
+        ],
+        "reviewedDefinitionBody": "YangMills.Wilson.su2Model",
+        "addedSourceDeclarations": [
+          "YangMills.Construction.Cumulants.mixedCumulant_two_eq_covariance",
+          "YangMills.Construction.PeriodicLattice.integral_wilsonGibbsMeasure_eq_smul",
+          "YangMills.Construction.PeriodicLattice.memLp_wilsonGibbsMeasure_of_continuous_comp",
+          "YangMills.Construction.PeriodicLattice.partitionFunction_eq_integral_gaugeFieldHaar",
+          "YangMills.ReferenceCalibration.connectedSchwinger_two",
+          "YangMills.ReferenceCalibration.energyCovariance_eq_covariance"
+        ],
+        "existingGeneratedEquations": {
+          "names": [
+            "YangMills.Construction.PeriodicLattice.boltzmannWeight.eq_1",
+            "YangMills.Construction.PeriodicLattice.productHaarMeasure.eq_1",
+            "YangMills.Construction.PeriodicLattice.wilsonGibbsMeasure.eq_1"
+          ],
+          "typeDumpSha256": "9df957c156986440f59b93cf7870736c385d3cf589027b0b727bf846249f23b6"
+        }
+      },
+      "axiomAudit": {
+        "method": "Release-time exact comparison with Lean.collectAxioms",
+        "sourceSha256": "d5f1bda1dead3ab0b620a5d5ffc2209f0f9be1209f18a17ec807261976bacd29",
+        "declarationCount": 32,
+        "exactAxioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "missingChoiceControlRejected": true,
+        "pointMassNormalizationCounterexample": true,
+        "infiniteCountingMeasureCounterexample": true,
+        "declarationsWithExactAxioms": [
+          "YangMills.Construction.Cumulants.mixedCumulant_two_eq_covariance",
+          "YangMills.Construction.PeriodicLattice.integral_wilsonGibbsMeasure_eq_smul",
+          "YangMills.Construction.PeriodicLattice.memLp_wilsonGibbsMeasure_of_continuous_comp",
+          "YangMills.Construction.PeriodicLattice.partitionFunction_eq_integral_gaugeFieldHaar",
+          "YangMills.ReferenceCalibration.SmallBox.referenceResponse_cold_of_sites",
+          "YangMills.ReferenceCalibration.SmallBox.referenceResponse_cold_of_small_side",
+          "YangMills.ReferenceCalibration.SmallBox.small_side_excluded_at_reference_level",
+          "YangMills.ReferenceCalibration.connectedSchwinger_two",
+          "YangMills.ReferenceCalibration.covariance_cold",
+          "YangMills.ReferenceCalibration.covariance_continuous",
+          "YangMills.ReferenceCalibration.energyCovariance",
+          "YangMills.ReferenceCalibration.energyCovariance_eq_covariance",
+          "YangMills.ReferenceCalibration.reference_covariance_eq",
+          "YangMills.Wilson.bareCoupling_eq",
+          "YangMills.Wilson.bump_eq",
+          "YangMills.Wilson.centeredMoment_congr",
+          "YangMills.Wilson.centeredMoment_eq",
+          "YangMills.Wilson.connected_eq_sum_finpartition",
+          "YangMills.Wilson.connected_four_of_centered",
+          "YangMills.Wilson.continuumLimitFor_congr",
+          "YangMills.Wilson.continuum_matrix_iff_quaternion",
+          "YangMills.Wilson.couplingsAt_eq",
+          "YangMills.Wilson.energy_map",
+          "YangMills.Wilson.law_map",
+          "YangMills.Wilson.physicalLevel_eq",
+          "YangMills.Wilson.referenceResponse_eq",
+          "YangMills.Wilson.schwinger_four_sub_pairings",
+          "YangMills.Wilson.su2Model",
+          "YangMills.connectedSchwinger_two_eq_covariance",
+          "YangMills.su2_fixed_observable_continuum_limit",
+          "YangMills.su2_fixed_observable_wightman_reconstruction",
+          "YangMills.wilson_subsequence"
+        ],
+        "exactCheckResult": {
+          "exit": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "omittedChoiceResult": {
+          "exit": 1,
+          "sha256": "9804caad0e2d1d4c1899d3f0297ef742313220edb5fd94f2e133a15d5490940c"
+        },
+        "declarationTranscriptSha256": "183eeb1f85ba7dc92142f51a68a273068a945b075877851dd6050ebcd8243b6e"
+      },
+      "nativeComparator": {
+        "exporterSha256": "f8ebb8eb7042dc6ea339285c95c43c55f32a174c0496c702268d57cd5997c7bd",
+        "challengeSha256": "907b72a1fa932c0c653133a9807bf2b9756e1ff9fbe36ad3112e2bcaf6133348",
+        "scopeSha256": "cbaa20dfb609daa84df79f6a1ecff714d68c1184755fc419fe43d19cc2558ec8",
+        "nativeComparatorSha256": "e6853ef209c1013b55924989bf965f663d404234f0c81a9b44afd207fc93f866",
+        "solutionOleanSha256": "a40aa5000e0437aa9023c4cce3a500037ca1797aff0d110fc8e14b3074593235",
+        "sourceFingerprintSha256": "e9865263184328902a721478d10789cb060da6f5a0b232eb175202d0f8ecb22b",
+        "affectedSolutionImports": {
+          "Formulation.FixedObservableContinuum": "62013069247329bc68ed82d11d8dee41cbd39595282cdf35d8edb9a40c1e5f0d",
+          "Formulation.ReferenceCorrelations": "f51f4489327bda272387243c2519fd8f61a35527aa03253c3bef7312ec0da2db",
+          "Formulation.ReferenceCoupling": "28ddf934188df422c45dcc5fe2691a24b05e995c7da7e442d1d83a10a258cf6f",
+          "Formulation.WilsonGibbsIntegrals": "188e231bcb506ea74ffd262cbccb87bb19bf7cf2695bf9f114df1f94370938aa",
+          "Formulation.WilsonModelProof": "9be2bb4e85fd24d0278e7a62aa177f7bd1a3ef420091d004f2003620c1b5c65e",
+          "Formulation.WilsonSubsequence": "a40aa5000e0437aa9023c4cce3a500037ca1797aff0d110fc8e14b3074593235",
+          "Formulation.WilsonVolume": "e06eba0dc9ff59274614780175e01c9bf33bd50d6a028c997c123afbc038dacd",
+          "YangMills.Construction.Cumulants.Covariance": "cedb15f5a9addb0893f3d4cc5e42e00b1b0a751163878192351752831b4efaf8",
+          "YangMills.ContinuumLimit.CovarianceAtTheStoppingLevel": "6796e7f6df5e618deea8c94f71eb91cf432d634a2de296295c804a0c71376437",
+          "YangMills.ContinuumLimit.FixedReferenceLevelBound": "7c7ddc677674511b987f98438986eaa08407ed94e341b302ccf3edc644c94473",
+          "YangMills.ContinuumLimit.ReferenceOnSmallTori": "399b57bb420c484e95f9666d67f2d3a6e679167642fbdba5cfa8d820775ef9dc",
+          "YangMills.ContinuumLimit.ReferencePairRescaling": "f8a7ae4cc4d6cc789ace769d552c8baf28da4e0c0c86c433667322c8af2187c5",
+          "YangMills.ContinuumLimit.ReferenceRoots": "42c53bed315b84086a55780061f4c82aa0aeb970248f397864fe7b2c614db03b",
+          "YangMills.ContinuumLimit.ReferenceTrial": "b79b44f35efb59947cee6176f5758fb78a0b2f1cb6112dc334cf5f7b02ad1a68",
+          "YangMills.ContinuumLimit.StoppingScalesAtReferenceLevel": "a83f4afc4bd1329201843780e5e66d6d399dd2695a4186cd3b2e561fcb09e109"
+        },
+        "bytes": 6468839630,
+        "sha256": "ef6cab3a34ad36eaaefc80095b6801f80e61901fc06d5e012e42faf61f696d0b",
+        "archiveSha256": "8b003e1b66f2d08e2a5f4ba2bbdfe3f858f9fffd3f141f5dbef39964ed9ca965",
+        "coverage": {
+          "absentOptionalSupplementNames": [],
+          "canonicalDeclarationCount": 6087,
+          "canonicalTheoremTypeCount": 2628,
+          "challengeHelperAxiomCheckCount": 2627,
+          "comparedSeedCount": 6088,
+          "comparedTheoremTypeCount": 2628,
+          "definitionHoles": [],
+          "referenceDeclarationCount": 6088,
+          "referenceTheoremTypeCount": 2628,
+          "sourceRootProofHoles": [
+            [
+              [
+                "s",
+                "YangMills"
+              ],
+              [
+                "s",
+                "wilson_subsequence"
+              ]
+            ]
+          ]
+        },
+        "transcriptSha256": "28fb5ce7b4c40c0d64fb31c2347e6e21ec45784bdad0cc37fe130c1b3c2f243a",
+        "exporterControls": {
+          "oldBinary": "6788338a262513671a62cf49f193abad07f1371dd7fb99a5812612c9563ea778",
+          "binary": "f8ebb8eb7042dc6ea339285c95c43c55f32a174c0496c702268d57cd5997c7bd",
+          "main": "11630e4a1cbe677fccbc2d13454fd2e37508c9ecc5fe269d73e310d5eb683b7d",
+          "controls": [
+            {
+              "module": "Init",
+              "roots": [
+                "Nat.add"
+              ],
+              "bytes": 18364,
+              "sha256": "21045ae46a15e8e45afe9c4f106b13e2efe90c21b018b1c9674c075495af2879"
+            },
+            {
+              "module": "Mathlib.Probability.Moments.Covariance",
+              "roots": [
+                "ProbabilityTheory.covariance_eq_sub"
+              ],
+              "bytes": 125193586,
+              "sha256": "c22693d20a3a60908e1d37b96298052e49a2d1d6fdd9158e866d61180d511e84"
+            }
+          ]
+        },
+        "unchangedChallengeInputs": {
+          "Challenge.lean": "ada446fc04ff7991bfaa0d52f71016c33dc003c92bb66d68c80c2cf1251bf9cb",
+          "comparator.json": "7101d1affadfcfbb6ed28282e9b2dba109967afe816eca48fc28c3308d551d19",
+          "scripts/comparator/scope.json.gz": "9c0bc0060075d947e7176db3a5a8bb54934300c2994b29c26cea7e78456caf79"
+        },
+        "exporterSource": {
+          "repository": "https://github.com/leanprover/lean4export",
+          "revision": "15f6055e299ad5b89345e533cc2192f4cc00f659",
+          "mainPatch": "--- a/Main.lean\n+++ b/Main.lean\n@@ -11,8 +11,15 @@\n     | some cs => cs.map fun c => Syntax.decodeNameLit (\"`\" ++ c) |>.get!\n     | none    => env.constants.toList.map Prod.fst |>.filter (!·.isInternal)\n   M.run env do\n+    if opts.contains \"--reserve-ym4\" then\n+      modify fun st => { st with visitedExprs := Std.HashMap.emptyWithCapacity 120000000 }\n     let _ ← initState env opts\n     dumpMetadata\n     for c in constants do\n       modify (fun st => { st with noMDataExprs := {} })\n       dumpConstant c\n+    -- Flush after both roots have completed, while the memoization table is still live.\n+    -- The operating system releases it when this standalone exporter exits.\n+    (← IO.getStdout).flush\n+    let done : Unit ← IO.Process.exit 0\n+    return done\n",
+          "arguments": [
+            "--reserve-ym4",
+            "Formulation.WilsonSubsequence",
+            "--",
+            "YangMills.su2_fixed_observable_continuum_limit",
+            "YangMills.wilson_subsequence"
+          ]
+        }
+      },
+      "reverseImportScan": {
+        "scannedModules": 12593,
+        "changedModules": [
+          "Formulation.ReferenceCorrelations",
+          "Formulation.WilsonGibbsIntegrals",
+          "Formulation.WilsonModelProof",
+          "YangMills.Construction.Cumulants.Covariance",
+          "YangMills.ContinuumLimit.ReferenceOnSmallTori"
+        ],
+        "allAffectedModules": 18
+      },
+      "normalizedBochnerIntegral": {
+        "scalarSpecialization": "YangMills.Construction.PeriodicLattice.HaarWilsonInvarianceProof.integral_wilsonGibbsMeasure",
+        "generalization": "YangMills.Construction.PeriodicLattice.integral_wilsonGibbsMeasure_eq_smul"
+      }
+    },
+    {
+      "date": "2026-12-08",
       "previousRevision": "f23a57f47398f9444e7ed8282a486e1351129f6a",
       "leanVersion": "4.33.1",
       "mathlibCommit": "0df444a360eaa60ab8c11dca51a86af692955474",
@@ -413,7 +875,7 @@
         }
       ],
       "interfaceComparison": {
-        "source": "test/WilsonInterface.lean",
+        "source": "https://github.com/or4nge19/Yang--Mills-LLM-experiment/blob/3d3bccd2e1cfcb2c30d0d76e5adc84d31197e3b4/YM4%20Lean/test/WilsonInterface.lean",
         "preservedDeclarationTypes": 8,
         "definitionBodies": [
           "YangMills.Wilson.su2Model"
@@ -429,7 +891,7 @@
         "oraclePin": "Lean 4.33.1 with the Mathlib commit recorded in this snapshot."
       },
       "axiomAudit": {
-        "source": "test/WilsonAxioms.lean",
+        "source": "https://github.com/or4nge19/Yang--Mills-LLM-experiment/blob/3d3bccd2e1cfcb2c30d0d76e5adc84d31197e3b4/YM4%20Lean/test/WilsonAxioms.lean",
         "sourceSha256": "bbe6d31cec0d95f7d35d3cf5a15ccfe2822502647d9fa349638013b4dd75d895",
         "declarationCount": 12,
         "exactAxioms": [

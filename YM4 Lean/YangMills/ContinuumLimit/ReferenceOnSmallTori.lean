@@ -67,70 +67,44 @@ end YangMills.ReferenceCalibration
 namespace YangMills.ReferenceCalibration.SmallBox
 open Construction Construction.PeriodicLattice Construction.Matrices TorusBound.ObservableCumulants
 variable (s : Conventions.StandingParameters) (K : ℕ+)
-private abbrev Fields := Bond s.L s.m ((K : ℕ) : ℤ) → ComplexMatrix2
-private abbrev Links := PositivelyOrientedBond s.L s.m ((K : ℕ) : ℤ)
-private abbrev Configs := Links s K → ComplexMatrix2.specialUnitary
-private abbrev Faces := Plaquette s.L s.m ((K : ℕ) : ℤ)
-private local instance : Fintype (Faces s K) := by
-  classical
-  exact @Fintype.ofFinite _ (WilsonPlaquetteSum.finite_plaquette (by have := s.isAdmissible.2; omega) K)
-private local instance : Finite (Links s K) := by
-  have := Counting.bond_finite (L := s.L) (m := (s.m : ℕ)) (j := ((K : ℕ) : ℤ))
-    (by have := s.isAdmissible.2; omega) (by have := s.m.pos; omega)
-  exact Subtype.finite
-private local instance : IsProbabilityMeasure (ComplexMatrix2.haarPi (Links s K)) := by
-  unfold ComplexMatrix2.haarPi
-  infer_instance
-private abbrev action (v : Configs s K) := wilsonAction (gaugeFieldOfPositive v)
-private abbrev energy (f : FourTorus s.L s.m → ℝ) (U : Fields s K) := smearedObservable f U
+local notation "Link" => PositivelyOrientedBond s.L s.m ((K : ℕ) : ℤ)
+local notation "LinkConfig" => Link → ComplexMatrix2.specialUnitary
 
-private theorem cost_nonneg (v : Configs s K) (p : Faces s K) :
+private local instance : Fintype (Plaquette s.L s.m ((K : ℕ) : ℤ)) :=
+  @Fintype.ofFinite _ (WilsonPlaquetteSum.finite_plaquette (by have := s.isAdmissible.2; omega) K)
+
+private theorem cost_nonneg (v : LinkConfig) (p : Plaquette s.L s.m ((K : ℕ) : ℤ)) :
     0 ≤ plaquetteCost (gaugeFieldOfPositive v) p := by
   apply (WilsonWeightGaugeInvariance.plaquetteEnergy_mem_Icc _ p).1
   apply WilsonWeightGaugeInvariance.gaugeFieldOfPositive_mem _ v
   exact fun _ => Counting.not_isPositivelyOriented_opposite
     (by have := s.isAdmissible.2; omega) (by have := K.pos; have := s.m.pos; omega)
 
-private theorem z_formula (β : ℝ) : partitionFunction s.L s.m K β =
-      ∫ v : Configs s K, Real.exp (-β * action s K v) ∂ComplexMatrix2.haarPi (Links s K) := by
-  unfold partitionFunction productHaarMeasure
-  rw [HaarWilsonInvarianceProof.measurableEmbedding_gaugeFieldOfPositive.integral_map]
-  rfl
-private theorem expectation_formula (β : ℝ) (F : Fields s K → ℝ) :
-    (∫ U, F U ∂wilsonGibbsMeasure s.L s.m K β) =
-    (∫ v : Configs s K, F (gaugeFieldOfPositive v) * Real.exp (-β * action s K v)
-      ∂ComplexMatrix2.haarPi (Links s K)) /
-    (∫ v : Configs s K, Real.exp (-β * action s K v) ∂ComplexMatrix2.haarPi (Links s K)) := by
-  have hz : 0 ≤ partitionFunction s.L s.m K β := by
-    rw [z_formula]
-    exact integral_nonneg fun _ => (Real.exp_pos _).le
-  rw [HaarWilsonInvarianceProof.integral_wilsonGibbsMeasure, ENNReal.toReal_inv,
-    ENNReal.toReal_ofReal hz, z_formula, smul_eq_mul, div_eq_inv_mul]
-  congr 1
-  apply integral_congr_ae
-  filter_upwards with v
-  simp only [boltzmannWeight, ENNReal.toReal_ofReal (Real.exp_pos _).le, smul_eq_mul, action]
-  ring
-
 private theorem energy_dom (f : FourTorus s.L s.m → ℝ) {B : ℝ} (hf : ∀ x, |f x| ≤ B)
-    (v : Configs s K) : |energy s K f (gaugeFieldOfPositive v)| ≤ B * action s K v := by
-  rw [energy, smearedObservable_eq_sum, action, wilsonAction_eq_sum, Finset.mul_sum]
+    (v : LinkConfig) :
+    |smearedObservable f (gaugeFieldOfPositive v)| ≤ B * wilsonAction (gaugeFieldOfPositive v) := by
+  rw [smearedObservable_eq_sum, wilsonAction_eq_sum, Finset.mul_sum]
   refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun p _ => ?_)
   rw [smul_eq_mul, abs_mul, abs_of_nonneg (cost_nonneg s K v p), mul_comm B]
   exact mul_le_mul_of_nonneg_left (hf _) (cost_nonneg s K v p)
 
 private theorem moment_le (β T : ℝ) (hβ : 0 < β) (hT : 0 ≤ T)
     (hz : Real.exp (-T/2) ≤ partitionFunction s.L s.m K β)
-    (q : ℕ) (hq : 0 < q) (F : Fields s K → ℝ) (hF : Continuous F)
-    {B : ℝ} (hB : 0 ≤ B) (hdom : ∀ v : Configs s K, |F (gaugeFieldOfPositive v)| ≤ B * action s K v ^ q) :
+    (q : ℕ) (hq : 0 < q) (F : (Bond s.L s.m ((K : ℕ) : ℤ) → ComplexMatrix2) → ℝ) (hF : Continuous F)
+    {B : ℝ} (hB : 0 ≤ B) (hdom : ∀ v : LinkConfig,
+      |F (gaugeFieldOfPositive v)| ≤ B * wilsonAction (gaugeFieldOfPositive v) ^ q) :
     |∫ U, F U ∂wilsonGibbsMeasure s.L s.m K β| ≤ B * ((T/β)^q+((2*q:ℝ)/β)^q) := by
-  rw [expectation_formula]
-  apply gibbs_moment_bound (ComplexMatrix2.haarPi (Links s K)) (action s K)
+  rw [integral_wilsonGibbsMeasure_eq_smul, partitionFunction_eq_integral_gaugeFieldHaar,
+    smul_eq_mul, ← div_eq_inv_mul]
+  simp_rw [smul_eq_mul, mul_comm (boltzmannWeight _ _) _]
+  let μ := gaugeFieldHaar s.L s.m ((K : ℕ) : ℤ)
+  let : IsProbabilityMeasure μ := inferInstanceAs (IsProbabilityMeasure (Measure.infinitePi _))
+  apply gibbs_moment_bound μ (wilsonAction ∘ gaugeFieldOfPositive)
     _ (continuous_wilsonAction.comp HaarWilsonInvarianceProof.continuous_gaugeFieldOfPositive)
     (hF.comp HaarWilsonInvarianceProof.continuous_gaugeFieldOfPositive) _ q hq hβ hB hT hdom
-  · exact (z_formula s K β) ▸ hz
+  · exact (partitionFunction_eq_integral_gaugeFieldHaar s.L s.m K β) ▸ hz
   · intro v
-    rw [action, wilsonAction_eq_sum]
+    rw [Function.comp_apply, wilsonAction_eq_sum]
     exact Finset.sum_nonneg fun p _ => cost_nonneg s K v p
 
 private theorem covariance_le (f : Fin 2 → FourTorus s.L s.m → ℝ)
@@ -138,7 +112,7 @@ private theorem covariance_le (f : Fin 2 → FourTorus s.L s.m → ℝ)
     (hβ : 0 < β) (hT : 0 ≤ T) (hz : Real.exp (-T/2) ≤ partitionFunction s.L s.m K β) :
     |energyCovariance s K f β| ≤
       B^2 * ((T/β)^2 + (4/β)^2) + (B * (T/β + 2/β))^2 := by
-  let E (i : Fin 2) := energy s K (f i)
+  let E (i : Fin 2) := smearedObservable (j := ((K : ℕ) : ℤ)) (f i)
   let μ := wilsonGibbsMeasure s.L s.m K β
   have hE (i) : |∫ U, E i U ∂μ| ≤ B * (T/β + 2/β) := by
     simpa [E, μ] using moment_le s K β T hβ hT hz 1 (by decide) (E i)
@@ -152,7 +126,9 @@ private theorem covariance_le (f : Fin 2 → FourTorus s.L s.m → ℝ)
       have h0 := energy_dom s K (f 0) (hf 0) v
       have h1 := energy_dom s K (f 1) (hf 1) v
       calc
-        _ ≤ (B*action s K v)*(B*action s K v) := mul_le_mul h0 h1 (abs_nonneg _) ((abs_nonneg _).trans h0)
+        _ ≤ (B * wilsonAction (gaugeFieldOfPositive v)) *
+            (B * wilsonAction (gaugeFieldOfPositive v)) :=
+          mul_le_mul h0 h1 (abs_nonneg _) ((abs_nonneg _).trans h0)
         _ = _ := by ring
   refine (abs_sub _ _).trans (add_le_add hEE ?_)
   rw [abs_mul, sq]

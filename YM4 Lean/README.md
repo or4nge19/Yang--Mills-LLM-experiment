@@ -22,6 +22,8 @@ $$
 \frac{\chi(x)\chi_0(y)}{|x-y|^8}\,dy\,dx .
 $$
 
+At fixed cutoff on the reference torus, the left-hand side is the covariance of the two uncentered smeared energies under the Wilson probability measure at $\beta=g_K^{-2}$. As a function of $\beta$, this covariance is continuous and tends to zero as $\beta\to+\infty$. [Finite-cutoff covariance](Formulation/ReferenceCorrelations.lean) · [Identification with the calibrated observable](Formulation/WilsonModelProof.lean)
+
 One increasing subsequence of cutoffs $K_j$ gives all of the following conclusions. [Theorem statement](Challenge.lean#L235)
 
 - **Infinite-volume continuum limit.** At each spacing $a_j=L^{-K_j}$ the torus grows along a selected sequence of sides $\ell_{j,t}\to\infty$. Sending $a_j$ to zero then gives the same centered moments as a single diagonal sequence of growing tori. These choices work at every order for all smooth, compactly supported tests with pairwise disjoint supports.
@@ -70,18 +72,6 @@ With the dependencies built, the public theorem, the fourth-moment identity, and
 ```sh
 lake build +Formulation.WilsonSubsequence:olean +Formulation.WilsonCumulants:olean \
   +Reconstruction.FixedObservable:olean
-```
-
-With those modules built, run the axiom checks for the Wilson companions and theorem entry points.
-
-```sh
-lake env lean test/WilsonAxioms.lean
-```
-
-To check the nine public companion declarations against their recorded kernel interface, run
-
-```sh
-lake env lean test/WilsonInterface.lean | shasum -a 256 -c test/WilsonInterface.sha256
 ```
 
 The allowed foundational axioms are `propext`, `Classical.choice`, and `Quot.sound`. The verification record identifies the exact sources and proof exports covered by each check. [Verification record](doc/verification.md) · [Comparator instructions](scripts/comparator/README.md)
