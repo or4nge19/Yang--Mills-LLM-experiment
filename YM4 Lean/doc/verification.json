@@ -353,6 +353,188 @@
   },
   "history": [
     {
+      "date": "2026-12-08",
+      "previousRevision": "f23a57f47398f9444e7ed8282a486e1351129f6a",
+      "leanVersion": "4.33.1",
+      "mathlibCommit": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "mainLeanSources": {
+        "packageModules": 12591,
+        "sha256": "ce3fe45c2bc7c400c9aab921f542da3810f9f65c2d5e24bb95419353a11883f5"
+      },
+      "proofBuild": [
+        {
+          "module": "Formulation.WilsonChangeOfCoordinates",
+          "sourceSha256": "b8ebeec99d4c1ea691de0a71b2572780b089fd0a711291ba1722ad185af2a747",
+          "oleanSha256": "284f878e5a90240e1a1b3365d311e512d34d1752a8b6770d6d9b62c632b4273b",
+          "build": 0,
+          "replay": 0
+        },
+        {
+          "module": "Formulation.WilsonCumulants",
+          "sourceSha256": "1f095f6d117674f609e1987ee01e462f0e9d3e3f8218f2098b99778ec4de5e5e",
+          "oleanSha256": "12f8977530c5e315f6277519e59a6114c951ae6c9e8a7d619f523828863e33aa",
+          "build": 0,
+          "replay": 0
+        },
+        {
+          "module": "Formulation.WilsonQuaternionModel",
+          "sourceSha256": "c3a4fefb36fbeaf5c5089c55f6c5f23f55a59e934c51e45fad9fb6a2857cdbab",
+          "oleanSha256": "eea3eab648d4e677e3f95f43854bae1cb96e5bf19719de4a2e0694440e46c390",
+          "build": 0,
+          "replay": 0
+        },
+        {
+          "module": "Formulation.WilsonModelProof",
+          "sourceSha256": "cdd9b496c38b7a2f81d5cf4d232253ebc52be27e3d7236beade57fb8a157654d",
+          "oleanSha256": "2b3165f6b5a64a4ce15c71053d26dd1896adce39d5b610ae98ad2f716ba45070",
+          "build": 0,
+          "replay": 0
+        },
+        {
+          "module": "Formulation.WilsonVolume",
+          "sourceSha256": "029ee935c7bc81cb75cf66dfe44e3e6283ff9b804c2f7bf38b778817fa2c0b40",
+          "oleanSha256": "e06eba0dc9ff59274614780175e01c9bf33bd50d6a028c997c123afbc038dacd",
+          "build": 0,
+          "replay": 0
+        },
+        {
+          "module": "Formulation.WilsonSubsequence",
+          "sourceSha256": "caea7a2bfc259a748e19eb78c33d49dad9b6c3e6e55e02493e85ce9dfaa58435",
+          "oleanSha256": "a40aa5000e0437aa9023c4cce3a500037ca1797aff0d110fc8e14b3074593235",
+          "build": 0,
+          "replay": 0
+        },
+        {
+          "module": "Reconstruction.FixedObservable",
+          "sourceSha256": "f264b0cb513107210b8c1673c41e59582cc1986bcc0ec1036ade10c97a4671d3",
+          "oleanSha256": "f67c287dc2d0573cb52bd8c46ef3197573b7cd8b77d57b9107b6bf9c3b6ff6f5",
+          "build": 0,
+          "replay": 0
+        }
+      ],
+      "interfaceComparison": {
+        "source": "test/WilsonInterface.lean",
+        "preservedDeclarationTypes": 8,
+        "definitionBodies": [
+          "YangMills.Wilson.su2Model"
+        ],
+        "preservedBytes": 553041,
+        "preservedSha256": "9f52e4c82987f6eb774ca17a5e18824efb43eea0367fa11b076be06f4c0b912c",
+        "snapshotDeclarations": 9,
+        "snapshotBytes": 579948,
+        "snapshotSha256": "81b13e7ed2b5e871912a2510874346e9102f6d6c0378204b480b3c8fcb246c63",
+        "sourceSha256": "adeb42e7b675827c89194082965e15edbd28b358f4a9feae101ce24a9d2e02b3",
+        "missingHomomorphismControlRejected": true,
+        "testFileSha256": "21a3174f5d10ab2956604ea4f78bb7319e329622ce44bae6f0e883cb059ba45b",
+        "oraclePin": "Lean 4.33.1 with the Mathlib commit recorded in this snapshot."
+      },
+      "axiomAudit": {
+        "source": "test/WilsonAxioms.lean",
+        "sourceSha256": "bbe6d31cec0d95f7d35d3cf5a15ccfe2822502647d9fa349638013b4dd75d895",
+        "declarationCount": 12,
+        "exactAxioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "missingChoiceControlRejected": true,
+        "emptyPartitionValue": 1,
+        "declarations": [
+          "YangMills.Wilson.energy_map",
+          "YangMills.Wilson.law_map",
+          "YangMills.Wilson.centeredMoment_congr",
+          "YangMills.Wilson.continuumLimitFor_congr",
+          "YangMills.Wilson.su2Model",
+          "YangMills.Wilson.continuum_matrix_iff_quaternion",
+          "YangMills.Wilson.connected_eq_sum_finpartition",
+          "YangMills.Wilson.connected_four_of_centered",
+          "YangMills.Wilson.schwinger_four_sub_pairings",
+          "YangMills.wilson_subsequence",
+          "YangMills.su2_fixed_observable_continuum_limit",
+          "YangMills.su2_fixed_observable_wightman_reconstruction"
+        ],
+        "commandResults": {
+          "public": {
+            "exit": 0,
+            "transcriptSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "control": {
+            "exit": 1,
+            "transcriptSha256": "f793c39acd5a84406e204abcfba2385e4172e0612dc4e613a634055598aa8161"
+          }
+        }
+      },
+      "nativeComparator": {
+        "exporterSha256": "6788338a262513671a62cf49f193abad07f1371dd7fb99a5812612c9563ea778",
+        "challengeSha256": "907b72a1fa932c0c653133a9807bf2b9756e1ff9fbe36ad3112e2bcaf6133348",
+        "scopeSha256": "cbaa20dfb609daa84df79f6a1ecff714d68c1184755fc419fe43d19cc2558ec8",
+        "nativeComparatorSha256": "e6853ef209c1013b55924989bf965f663d404234f0c81a9b44afd207fc93f866",
+        "solutionOleanSha256": "a40aa5000e0437aa9023c4cce3a500037ca1797aff0d110fc8e14b3074593235",
+        "bytes": 6468865246,
+        "sha256": "4dce1e040458a0386b9f0730b715fb195c9e1c9388ad8d530234586e6d3cc357",
+        "archiveSha256": "beb544569dcc6e53a04b1fafff77ef5e7398b4ce9fc95adce0e1eb61024f409b",
+        "coverage": {
+          "absentOptionalSupplementNames": [],
+          "canonicalDeclarationCount": 6087,
+          "canonicalTheoremTypeCount": 2628,
+          "challengeHelperAxiomCheckCount": 2627,
+          "comparedSeedCount": 6088,
+          "comparedTheoremTypeCount": 2628,
+          "definitionHoles": [],
+          "referenceDeclarationCount": 6088,
+          "referenceTheoremTypeCount": 2628,
+          "sourceRootProofHoles": [
+            [
+              [
+                "s",
+                "YangMills"
+              ],
+              [
+                "s",
+                "wilson_subsequence"
+              ]
+            ]
+          ]
+        },
+        "transcriptSha256": "28fb5ce7b4c40c0d64fb31c2347e6e21ec45784bdad0cc37fe130c1b3c2f243a",
+        "challengeRevision": "3932084a9b82fc79466b4a2faad9ec032b637445",
+        "challengeSourceSha256": "ada446fc04ff7991bfaa0d52f71016c33dc003c92bb66d68c80c2cf1251bf9cb"
+      },
+      "portReplay": {
+        "leanVersion": "4.34.1",
+        "mathlibCommit": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+        "portBase": "5b6ec3321b2c3b47f6047e2d25ed69a76cca77ef",
+        "modules": [
+          {
+            "module": "Formulation.WilsonChangeOfCoordinates",
+            "sourceSha256": "b8ebeec99d4c1ea691de0a71b2572780b089fd0a711291ba1722ad185af2a747",
+            "oleanSha256": "02954a0376d39dfe76a335b2dab8836550673910c8e3f4cdaa6871517d304e01",
+            "build": 0,
+            "replay": 0
+          },
+          {
+            "module": "Formulation.WilsonCumulants",
+            "sourceSha256": "1f095f6d117674f609e1987ee01e462f0e9d3e3f8218f2098b99778ec4de5e5e",
+            "oleanSha256": "cf4761764bdfcc519504de0abd23f584d1bb806f7993ee762e32c3f161d86f52",
+            "build": 0,
+            "replay": 0
+          },
+          {
+            "module": "Formulation.WilsonQuaternionModel",
+            "sourceSha256": "c3a4fefb36fbeaf5c5089c55f6c5f23f55a59e934c51e45fad9fb6a2857cdbab",
+            "oleanSha256": "cbb937ee3b6aec21f20fef01e4ed89b15aa8e924d259efcf6f835a9505155572",
+            "build": 0,
+            "replay": 0
+          }
+        ],
+        "interfaceSnapshot": {
+          "bytes": 618832,
+          "sha256": "245ae4c56cc9d39709c6e5aeef28db50c5d8f142921d80718a62b7770306423e",
+          "sourceSha256": "adeb42e7b675827c89194082965e15edbd28b358f4a9feae101ce24a9d2e02b3"
+        }
+      }
+    },
+    {
       "date": "2026-11-19",
       "leanVersion": "4.33.1",
       "mathlibCommit": "0df444a360eaa60ab8c11dca51a86af692955474",

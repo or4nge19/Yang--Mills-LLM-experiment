@@ -4,6 +4,7 @@ import YangMills.Construction.SummableBoundsOfTheFlow.ExplicitCumulantsOfMeansPr
 /-! # Connected Schwinger functions on products of tests
 
 In positive degree the partition sum in the challenge is the usual joint cumulant.
+In degree zero the empty partition contributes one.
 At order four, centering leaves the full moment and the three pairings.
 -/
 
@@ -18,7 +19,7 @@ theorem connected_eq_sum_finpartition (S : WilsonOS.Family) {n : ℕ} (f : Fin n
       (-1 : ℝ) ^ (π.parts.card - 1) * ((π.parts.card - 1).factorial : ℝ) *
         ∏ B ∈ π.parts, (S B.card (WilsonOS.tensor fun i => f (B.orderEmbOfFin rfl i))).re := by
   classical
-  unfold connected
+  rw [connected]
   symm
   apply sum_finpartition_eq_sum_partitionWeight
   · intro P hP
@@ -43,19 +44,20 @@ theorem connected_four_of_centered (S : WilsonOS.Family) (f : Fin 4 → Point �
     (fun P hP => exists_finpartition_parts_eq P (partitionsFinFour_isPartition P hP).1
       (partitionsFinFour_isPartition P hP).2.1 (partitionsFinFour_isPartition P hP).2.2)
     parts_mem_partitionsFinFour m, sum_partitionsFinFour_partitionWeight]
-  simp [h]
+  simp only [h, mul_zero, sub_zero, add_zero]
 
 open Construction
 open scoped ContDiff
 
-/-- On the centered Schwinger representative supplied by the continuum construction,
-the Wick pairing defect is exactly the lattice-limit fourth cumulant. -/
+/-- For a Schwinger representative of the centered moments of `C`, the Wick pairing defect
+recovers its fourth cumulant on separated smooth tests. -/
 theorem schwinger_four_sub_pairings {C : LimitTheorem.CumulantFamily}
     {T : ConfigSpace.FlatSequence} (hT : SystemsWithFiveBounds.HasSchwingerSequence
       (LimitTheorem.centredOf C) T) (hC : LimitTheorem.HasCumulants (LimitTheorem.centredOf C) C)
     (X : TestSpaces.SepTupleOfCard 4) (hX : ∀ i, ContDiff ℝ ∞ (X.1 i)) :
     let S := WilsonOS.ofFlatSequence T
-    let m (B : Finset (Fin 4)) := (S B.card (WilsonOS.tensor fun i => X.1 (B.orderEmbOfFin rfl i))).re
+    let m (B : Finset (Fin 4)) :=
+      (S B.card (WilsonOS.tensor fun i => X.1 (B.orderEmbOfFin rfl i))).re
     m {0, 1, 2, 3} - m {0, 1} * m {2, 3} - m {0, 2} * m {1, 3} -
       m {0, 3} * m {1, 2} = C 4 (by decide) X := by
   intro S m
@@ -67,18 +69,6 @@ theorem schwinger_four_sub_pairings {C : LimitTheorem.CumulantFamily}
   have centered (i : Fin 4) : m {i} = 0 :=
     congrArg Complex.re (one (card_singleton i) (TestSpaces.sepRestrict X {i}) (fun j => hX _))
   rw [← connected_four_of_centered S X.1 centered, WilsonOS.connected_value hT X hX, hC]
-
-/-- info: 'YangMills.Wilson.connected_eq_sum_finpartition' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms connected_eq_sum_finpartition
-
-/-- info: 'YangMills.Wilson.connected_four_of_centered' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms connected_four_of_centered
-
-/-- info: 'YangMills.Wilson.schwinger_four_sub_pairings' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms schwinger_four_sub_pairings
 
 end YangMills.Wilson
 end

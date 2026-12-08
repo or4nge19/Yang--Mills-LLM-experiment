@@ -26,7 +26,7 @@ One increasing subsequence of cutoffs $K_j$ gives all of the following conclusio
 
 - **Infinite-volume continuum limit.** At each spacing $a_j=L^{-K_j}$ the torus grows along a selected sequence of sides $\ell_{j,t}\to\infty$. Sending $a_j$ to zero then gives the same centered moments as a single diagonal sequence of growing tori. These choices work at every order for all smooth, compactly supported tests with pairwise disjoint supports.
 - **Asymptotic freedom.** The selected couplings obey $g_{K_j}^2\log(1/a_j)\to 3\pi^2/11$.
-- **Nontriviality.** Some separated smooth pair has strictly positive covariance. On some separated smooth quadruple the fourth moment strictly exceeds the sum of its three pairwise covariance products. This difference is the fourth cumulant obtained in the lattice limit. [Centered fourth cumulant](Formulation/WilsonCumulants.lean#L36) · [Lattice-limit fourth-moment identity](Formulation/WilsonCumulants.lean#L53)
+- **Nontriviality.** Some separated smooth pair has strictly positive covariance. On some separated smooth quadruple the fourth moment strictly exceeds the sum of its three pairwise covariance products. This difference is the fourth cumulant obtained in the lattice limit. [Centered fourth cumulant](Formulation/WilsonCumulants.lean#L37) · [Lattice-limit fourth-moment identity](Formulation/WilsonCumulants.lean#L54)
 - **Osterwalder–Schrader axioms.** The limiting distributions act on Schwartz tests flat at collisions. They are normalized, continuous and complex linear, satisfy a factorial growth bound, are Euclidean and permutation invariant, and obey reflection reality and positivity. On separated tensors their values are integrals of component Schwinger distributions against a probability measure. Every component satisfies these axioms and spatial clustering. For almost every component there is a separated smooth quadruple with nonzero fourth cumulant. [Axioms](Challenge.lean#L170) · [Component decomposition](Challenge.lean#L216)
 
 The construction identifies the inner limits as moments of infinite-volume lattice states and gives convergence of connected correlations on separated $C^1$ tests. The separate reconstruction theorem chooses a cutoff sequence and a continuum limit whose canonical components each admit a local Hermitian scalar field. Each field's joint energy–momentum spectrum lies in the closed forward cone, and its translation-invariant vectors form the vacuum line. [Euclidean construction](Formulation/FixedObservableContinuum.lean) · [Optional reconstruction](Reconstruction/FixedObservable.lean)
@@ -47,7 +47,7 @@ The manuscript’s Theorem 0 assumes uniform renormalization and short-distance 
 
 ## Changing the gauge group
 
-The challenge selects its model with `abbrev selectedGauge := specialUnitary 2`. Changing `2` to `3` gives the SU(3) statement using Mathlib’s matrix group. For SU($N$) in the defining representation, the reference coefficient is $3(N^2-1)$ and the asymptotic limit is $12\pi^2/(11N^2)$. For a different closed matrix subgroup, the caller supplies the real Lie algebra dimension and adjoint Casimir as data. The supplied proof establishes the SU(2) instance. Its passage from unit quaternions to matrices is a case of a general coordinate-change theorem. A trace-preserving continuous group isomorphism carries the full finite-volume Wilson law to its counterpart at every coupling. Matching the Lie dimension and adjoint Casimir then identifies the two calibrated continuum statements. [Wilson measure](Formulation/WilsonChangeOfCoordinates.lean#L68) · [Calibrated continuum statement](Formulation/WilsonChangeOfCoordinates.lean#L93) · [Quaternion specialization](Formulation/WilsonQuaternionModel.lean) · [Gauge selector](Challenge.lean#L77) · [Matrix subgroup constructor](Challenge.lean#L55) · [Solution-side definitions](Formulation/WilsonDefinitions.lean#L77)
+The challenge selects its model with `abbrev selectedGauge := specialUnitary 2`. Changing `2` to `3` gives the SU(3) statement using Mathlib’s matrix group. For SU($N$) in the defining representation, the reference coefficient is $3(N^2-1)$ and the asymptotic limit is $12\pi^2/(11N^2)$. For a different closed matrix subgroup, the caller supplies the real Lie algebra dimension and adjoint Casimir as data. The supplied proof establishes the SU(2) instance. Its passage from unit quaternions to matrices is a case of a general coordinate-change theorem. A trace-preserving continuous group isomorphism carries the full finite-volume Wilson law to its counterpart at every coupling. Matching the Lie dimension and adjoint Casimir then identifies the two calibrated continuum statements. [Wilson measure](Formulation/WilsonChangeOfCoordinates.lean#L30) · [Calibrated continuum statement](Formulation/WilsonChangeOfCoordinates.lean#L78) · [Quaternion specialization](Formulation/WilsonQuaternionModel.lean) · [Gauge selector](Challenge.lean#L77) · [Matrix subgroup constructor](Challenge.lean#L55) · [Solution-side definitions](Formulation/WilsonDefinitions.lean#L77)
 
 ## Build and verification
 
@@ -72,12 +72,16 @@ lake build +Formulation.WilsonSubsequence:olean +Formulation.WilsonCumulants:ole
   +Reconstruction.FixedObservable:olean
 ```
 
-To inspect the assumptions, open a Lean file in the project containing
+With those modules built, run the axiom checks for the Wilson companions and theorem entry points.
 
-```lean
-import Formulation.WilsonSubsequence
-#print axioms YangMills.wilson_subsequence
-#print axioms YangMills.su2_fixed_observable_continuum_limit
+```sh
+lake env lean test/WilsonAxioms.lean
+```
+
+To check the nine public companion declarations against their recorded kernel interface, run
+
+```sh
+lake env lean test/WilsonInterface.lean | shasum -a 256 -c test/WilsonInterface.sha256
 ```
 
 The allowed foundational axioms are `propext`, `Classical.choice`, and `Quot.sound`. The verification record identifies the exact sources and proof exports covered by each check. [Verification record](doc/verification.md) · [Comparator instructions](scripts/comparator/README.md)

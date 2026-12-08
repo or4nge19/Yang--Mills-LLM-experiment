@@ -1,8 +1,18 @@
 # Verification
 
+## December 8, 2026 sources
+
+On Lean 4.33.1, the three Wilson companions, their three downstream modules through `Formulation.WilsonSubsequence`, and `Reconstruction.FixedObservable` compiled and passed kernel replay. The 12,591 Lean sources have fingerprint `ce3fe45c2bc7c400c9aab921f542da3810f9f65c2d5e24bb95419353a11883f5`.
+
+The eight public declarations from December 7 have byte-identical elaborated types. The defining expression for `su2Model` also agrees. The earlier output is the identical 553,041-byte prefix of the current output, which appends the type of `energy_map`. The README gives the command for checking the nine-declaration snapshot at the published Lean and Mathlib pins. The eight-declaration prefix alone fails that check. [Interface check](../test/WilsonInterface.lean)
+
+The axiom audit checked all nine companion declarations and the three Euclidean and reconstruction entry points. Each depends on precisely `propext`, `Classical.choice`, and `Quot.sound`. Removing `Classical.choice` from the expected set made the audit fail. It also checks that the challenge’s empty partition gives one in degree zero and that any element at which the traces disagree gives a side-two plaquette with different energies. [Axiom and hypothesis checks](../test/WilsonAxioms.lean)
+
+The native comparator checked a fresh solution export against the independent challenge. It matched 6,088 scoped declarations, including 2,628 theorem types, and checked the axiom dependencies of 2,627 challenge helper proofs. It found zero definition holes. The three companion sources also passed kernel replay against the Lean 4.34.1 port with identical source bytes. The machine-readable record gives both pins, the seven 4.33.1 module hashes, the three port module hashes, and the export and comparison hashes. [Verification data](verification.json)
+
 ## December 7, 2026 sources
 
-The current sources have fingerprint `cf9eed175cb2fdabc7c242132a61ca3b7d1dd7be0a4007baadf0ac01490b968c` (12,591 files, same encoding as the November 20 record). They add `Formulation/WilsonChangeOfCoordinates.lean` and `Formulation/WilsonCumulants.lean` and change the proof of `Formulation/WilsonQuaternionModel.lean`; the statement of `continuum_matrix_iff_quaternion` is unchanged. Every other Lean source in the November 20 fingerprint is unchanged, including `Challenge.lean` and `Formulation/WilsonDefinitions.lean`. The verifier scripts also match the reference revision.
+The December 7 sources have fingerprint `cf9eed175cb2fdabc7c242132a61ca3b7d1dd7be0a4007baadf0ac01490b968c` (12,591 files, same encoding as the November 20 record). They add `Formulation/WilsonChangeOfCoordinates.lean` and `Formulation/WilsonCumulants.lean` and change the proof of `Formulation/WilsonQuaternionModel.lean`; the statement of `continuum_matrix_iff_quaternion` is unchanged. Every other Lean source in the November 20 fingerprint is unchanged, including `Challenge.lean` and `Formulation/WilsonDefinitions.lean`. The verifier scripts also match the reference revision.
 
 | Check | Result |
 | --- | --- |
